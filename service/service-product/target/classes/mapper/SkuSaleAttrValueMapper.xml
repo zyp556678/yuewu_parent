@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper SYSTEM "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.zrrd.gmall.product.mapper.SkuSaleAttrValueMapper">
+
+    <resultMap id="skuSaleIdMap" type="java.util.Map" autoMapping="true">
+
+    </resultMap>
+    <!--根据SpuId查询出每个Sku选择了哪些属性值-->
+    <select id="getSaleAttrValueBySku" resultMap="skuSaleIdMap">
+        SELECT
+            sku_id,
+            GROUP_CONCAT(sale_attr_value_id ORDER BY sp.base_sale_attr_id asc SEPARATOR '|') value_ids
+        FROM
+            sku_sale_attr_value sk
+                INNER JOIN spu_sale_attr_value sp ON sk.sale_attr_value_id = sp.id
+        WHERE
+            sk.spu_id = #{spuId}
+        GROUP BY
+            sku_id
+    </select>
+
+</mapper>

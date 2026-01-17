@@ -1,0 +1,48 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.zrrd</groupId>
+        <artifactId>web</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>web-all</artifactId>
+    <packaging>war</packaging>
+    <name>web-all Maven Webapp</name>
+    <url>http://maven.apache.org</url>
+    <dependencies>
+       <!--依赖向商品汇总服务发请求的Fegin模块-->
+        <dependency>
+            <groupId>com.zrrd</groupId>
+            <artifactId>service-item-client</artifactId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
+        <!--依赖向商品服务发请求的Fegin模块-->
+        <dependency>
+            <groupId>com.zrrd</groupId>
+            <artifactId>service-product-client</artifactId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
+        <!--依赖向搜索商品服务发请求的额Fegin模块-->
+        <dependency>
+            <groupId>com.zrrd</groupId>
+            <artifactId>service-list-client</artifactId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
+        <!--依赖向购物车服务发请求的Fegin模块-->
+        <dependency>
+            <groupId>com.zrrd</groupId>
+            <artifactId>service-cart-client</artifactId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
+        <!--依赖向订单服务发请求的Fegin模块-->
+        <dependency>
+            <groupId>com.zrrd</groupId>
+            <artifactId>service-order-client</artifactId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
+    </dependencies>
+    <build>
+        <finalName>web-all</finalName>
+    </build>
+</project>

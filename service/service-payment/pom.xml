@@ -1,0 +1,32 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.zrrd</groupId>
+        <artifactId>service</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>service-payment</artifactId>
+    <packaging>war</packaging>
+    <name>service-payment Maven Webapp</name>
+    <url>http://maven.apache.org</url>
+    <dependencies>
+        <!--依赖向订单服务发起请求的Fegin模块-->
+        <dependency>
+            <groupId>com.zrrd</groupId>
+            <artifactId>service-order-client</artifactId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
+        <!--导入支付宝支付sdk-->
+        <dependency>
+            <groupId>com.alipay.sdk</groupId>
+            <artifactId>alipay-sdk-java</artifactId>
+            <version>4.8.73.ALL</version>
+        </dependency>
+
+
+    </dependencies>
+    <build>
+        <finalName>service-payment</finalName>
+    </build>
+</project>
